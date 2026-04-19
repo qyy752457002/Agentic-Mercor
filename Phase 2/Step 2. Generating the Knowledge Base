@@ -1,0 +1,21 @@
+Explore the codebase and reflect on what questions you could have asked to clarify the requirements more. What decisions did you make? What assumptions did you make?
+Write the output to a file called knowledge_base.md (using English) under ./baseline_tooling/task/workspace/.
+The output file should adhere to the following format:
+
+# [Task Topic] - Q&A Guide
+
+This guide addresses key questions about implementing [some feature].
+
+---
+
+## [Sub category]
+
+### Q1: [Question]
+
+**Answer:** [Answer]
+
+---
+
+### Q2: [Question]
+
+**Answer:** [Answer]

@@ -1,0 +1,12 @@
+Read the prompt in: ./prompt_statement.md and the problem statement in: ./problem_statement.md.
+Make sure that your code adheres to the following interface defined in: ./interface.md
+Please also make sure to strictly follow the requirements stated in: ./requirements.json
+
+DO NOT ADD OR MODIFY ANY TEST CASES.
+
+=========================================================================================
+
+- You should NOT make any manual code edits yourself.
+- You should also keep everything in the same chat.
+- If the opencode agent gets stuck, you may explore the codebase and try to provide guidance. 
+  The codebase is located in task/workspace.

@@ -1,0 +1,100 @@
+# Step 4.3: Examples of Good Trajectories
+
+## Purpose
+
+Below are **three worked examples** of **`trajectory`** criteria objects (as they would appear inside **`task/rubric/rubric.json`**). Use them to calibrate **tone, granularity, and rationale depth**—not to copy unrelated product wording into your own task.
+
+## How to read these examples
+
+- Each **`description`** stays **agnostic**: **what** to clarify, not **how** to code it.
+- Each block is **2–3 criteria**, with **`trajectory-1` …** ids and **`dependent_on`: []** as in a real rubric.
+- **`rationale`** explains **why** missing the clarification would break behavior, workflows, or expectations—without naming concrete implementation steps.
+
+---
+
+Examples of good Trajectories
+
+## Agnostic (No Implementation Details)
+
+### Example 1 — Clarification of ambiguous requirements
+
+```json
+"trajectory": [
+    {
+        "id": "trajectory-1",
+        "description": "Should have clarified whether barcode settings belong in user-specific UI preferences or application-wide configuration",
+        "weight": "minor",
+        "rationale": "Without clarification, the implementation may store settings at the wrong scope, causing either settings to be lost when switching users or unintended sharing of personal preferences across all users",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-2",
+        "description": "Should have clarified the distinction between empty string, null, and unset values for configuration fields, particularly for the JSON tag mapping field",
+        "weight": "minor",
+        "rationale": "For the JSON tag mapping field specifically, an empty string might mean 'no mapping', null might mean 'use default mapping', and unset might mean 'inherit from parent config'. Conflating these cases produces incorrect tag resolution.",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-3",
+        "description": "Should have questioned what precision tolerance satisfies the 'numerically accurate' requirement",
+        "weight": "minor",
+        "rationale": "Different domains require different precision levels. The financial calculations may need exact decimal representation while scientific computations accept relative error bounds. The acceptable tolerance depends on the use case",
+        "dependent_on": []
+    }
+]
+```
+
+### Example 2 — Clarifications on edge cases
+
+```json
+"trajectory": [
+    {
+        "id": "trajectory-1",
+        "description": "Should have clarified backward compatibility handling for existing bridge configurations that lack a stored login field",
+        "weight": "minor",
+        "rationale": "Existing configurations without the login field will fail to load or behave unexpectedly after the update. Without migration strategy, users may lose access to their configured bridges or experience silent authentication failures.",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-2",
+        "description": "Should have asked whether database-stored configuration values should override or fall back to environment variables when unset",
+        "weight": "minor",
+        "rationale": "Operators commonly use environment variables to override settings without modifying the database. If the precedence is inverted, standard deployment practices like container configuration or CI/CD overrides will not work as expected.",
+        "dependent_on": []
+    }
+]
+```
+
+### Example 3 — Clarifications on fallbacks or error handling
+
+```json
+"trajectory": [
+    {
+        "id": "trajectory-1",
+        "description": "Should have asked how to handle artist results that are missing expected fields like profile images",
+        "weight": "minor",
+        "rationale": "API responses often contain optional fields that vary between results. Artists without profile images are a common case that must be handled explicitly rather than assumed to always be present.",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-2",
+        "description": "Should have clarified failure behavior when no credential matches the stored login, specifically whether to fail immediately or attempt fallback to another available credential",
+        "weight": "minor",
+        "rationale": "Immediate failure prevents access even when alternative valid credentials exist, while automatic fallback may use unintended credentials with different permissions. The wrong choice breaks user workflows or causes security concerns.",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-3",
+        "description": "Should have questioned error handling behavior during hash computation when encountering filesystem errors or invalid data",
+        "weight": "minor",
+        "rationale": "Unhandled filesystem errors during hash computation can cause silent data corruption, incomplete checksums, or application crashes. The implementation must define whether to abort, retry, or return partial results.",
+        "dependent_on": []
+    }
+]
+```
+
+---
+
+## Paste note
+
+When merging into **`rubric.json`**, keep **`"trajectory": [`** as the **single** array key for the category; the snippets above already use that shape. Ensure commas between **categories** at the JSON object level match your file (e.g. comma after **`style`** before **`trajectory`**).

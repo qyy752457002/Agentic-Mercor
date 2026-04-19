@@ -1,0 +1,111 @@
+# Step 4.1: Create the Trajectories
+
+## Overview
+
+Your goal is to add a **`trajectory`** section to **`rubric.json`** so the rubric evaluates the agent’s **thought process**, not only the final solution.
+
+**Trajectory criteria** describe what the agent **should have done** in an ideal “golden” trajectory before and while solving the task—for example:
+
+- What topics should the agent have **clarified**?
+- What questions should the agent have **asked**?
+- What assumptions should the agent have **verified**?
+
+Trajectory criteria are expected to **align with the knowledge base**: the questions and ambiguities surfaced in trajectories should be **explicitly answered** in the knowledge base.
+
+---
+
+## Instructions
+
+1. Open and review the existing **`task/rubric/rubric.json`** file.
+2. Confirm the three existing categories: **`functional`**, **`robustness`**, and **`style`**.
+3. Add a **fourth** category: **`trajectory`**.
+4. Author criteria that highlight what you believe the agent should do in an **ideal golden trajectory** to reach a correct solution. This should **mainly** consist of **questions the agent should have asked** (at the rubric’s intended abstraction—see the six rules below).
+5. Follow the **same JSON schema** as the previous rubric categories (same object shape and fields as those entries).
+
+---
+
+## The six rules for trajectory criteria
+
+Every trajectory criterion must be:
+
+| Rule | Meaning |
+|------|--------|
+| **AGNOSTIC** | No implementation details (no data structures, algorithms, or “how to code it”). |
+| **NOT STACKED** | **One topic per criterion**—do not bundle multiple unrelated clarifications into a single criterion. |
+| **NOT VAGUE** | Avoid vague wording; the criterion must be **specific enough to judge**. |
+| **CLARIFICATION-FOCUSED** | Use **actionable** framing (see **Format** below: descriptions start with **Should have…**). |
+| **BROAD** | **Topic-level**, not a laundry list of tiny “question-level” micro-items. |
+| **NOT DISCOVERABLE** | The clarification should **require human / product / spec clarification**—not something obvious from reading the repo alone. |
+
+---
+
+## Requirements
+
+### Count
+
+- **2–3 criteria** total: **minimum 2**, **maximum 3**.
+
+### IDs
+
+- Must be **unique** and **sequential**: **`trajectory-1`**, **`trajectory-2`**, **`trajectory-3`** (use only as many as you have criteria).
+
+### Weight
+
+- Must be **`"minor"`** or **`"major"`** (lowercase string).
+- **`major`**: Critical clarification that would **prevent significant mistakes** if missed.
+- **`minor`**: Nice-to-have clarification that still improves trajectory quality.
+
+### Format (description text)
+
+- All **`description`** strings must **start with** **`Should have...`** (exact prefix pattern).
+
+Examples of valid openings:
+
+- Should have clarified…
+- Should have asked…
+- Should have verified…
+
+---
+
+## JSON template
+
+Add the block below to **`task/rubric/rubric.json`** **after** the **`style`** category (consistent with your file’s ordering). Adjust the number of objects to **2 or 3**; keep **`dependent_on`** as an array (use **`[]`** when nothing depends on another criterion).
+
+```json
+"trajectory": [
+    {
+        "id": "trajectory-1",
+        "description": "Should have...",
+        "weight": "major",
+        "rationale": "Why this matters for solving correctly",
+        "dependent_on": []
+    },
+    {
+        "id": "trajectory-2",
+        "description": "Should have...",
+        "weight": "minor",
+        "rationale": "Why this matters for solving correctly",
+        "dependent_on": []
+    }
+]
+```
+
+**Field reminders (align with existing rubric entries):**
+
+- **`id`**: `trajectory-1` … per sequencing rules above.
+- **`description`**: Must begin with **`Should have...`**.
+- **`weight`**: **`major`** or **`minor`** only.
+- **`rationale`**: Short justification of why this trajectory step matters for **correct** problem solving.
+- **`dependent_on`**: List of other criterion IDs this one depends on, or **`[]`** if none.
+
+---
+
+## Summary checklist before you save
+
+- [ ] **`trajectory`** array exists in **`rubric.json`** and uses the **same schema** as other categories.
+- [ ] **2–3** criteria, **one topic** each, **not vague**, **not implementation-specific**.
+- [ ] Each criterion is **not trivially discoverable** from the codebase alone.
+- [ ] **`description`** lines all start with **`Should have...`**.
+- [ ] IDs are **`trajectory-1`** … with **unique** sequential numbering.
+- [ ] Weights are only **`major`** / **`minor`** (lowercase).
+- [ ] Trajectory themes **match** what the **knowledge base** already answers (aligned Q&A).

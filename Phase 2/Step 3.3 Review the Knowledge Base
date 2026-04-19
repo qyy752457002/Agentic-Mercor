@@ -1,0 +1,231 @@
+# Step 3.3: Review the Knowledge Base
+
+## Purpose
+
+**Before submitting**, verify that your knowledge base (KB) **passes every quality gate** below. 
+This step is a **structured review**: use the BAD / GOOD patterns to catch common LLM-draft failures (especially **test leakage** and **assumption language**).
+
+---
+
+## How to use this document
+
+1. Read your **`knowledge_base.md`** end-to-end once for flow and voice.
+2. Walk each **section** below and fix any match to a **BAD** pattern.
+3. For **content accuracy**, you may **privately** cross-check statements against **`test.patch` and the task materials**—but the KB itself must **never** reference tests or echo test-only literals in a benchmark-defeating way (see **No test references and no test leakage**).
+
+---
+
+## 1. Question quality (topic-level, WHAT not HOW)
+
+**Rules**
+
+- Questions must be **topic-level (broad)**, not a laundry list of tiny API trivia unless consolidation is impossible.
+- Questions should ask **what behavior is expected**, not **how to implement** it.
+
+### BAD (too granular)
+
+- What should `getClass` return for unregistered identifier?
+- What should `getIdentifier` return for unregistered class?
+- Should these throw or return undefined?
+- Should they return null or undefined?
+
+### GOOD (consolidated, topic-level)
+
+- How should lookup functions behave when queried with non-existent entries?
+
+---
+
+## 2. No “assumption” framing (no LLM-run meta)
+
+**Rules**
+
+- The KB must **not** encode **assumptions from one specific LLM run**.
+- Write questions that **any** competent implementer or model **should** ask—not “what *this* model guessed.”
+- Do **not** add sections like **`## Assumptions Made`** (or equivalent).
+
+### BAD (assumption language)
+
+- Should it be assumed that the JSON formatter automatically reflects execution order?
+- Was it assumed that after hooks don't need scope considerations?
+- `## Assumptions Made` (section header)
+
+### GOOD (clarifying questions)
+
+- How should the JSON formatter report hook execution order?
+- Do after hooks require tie-breaking rules like before hooks?
+
+---
+
+## 3. No test references and no test leakage
+
+**Rules**
+
+- **Never** reference **`test.patch`** in the KB.
+- **Do not** reveal **exact values, strings, or conditions that exist only because tests assert them**, when that **defeats the benchmark purpose** (teaching to the test instead of stating product/requirement intent).
+
+**Note:** Test leakage is a **common** problem in **LLM-generated** knowledge bases—**double-check** every answer for accidental quotes of assertion literals or patch-derived trivia.
+
+### BAD (test reference)
+
+- Looking at the test assertions, `agenerate` returns an `LLMResult` object
+- The test checks `answer.generations[0][0].text`
+- Based on `test.patch`, errors should be thrown when…
+
+### BAD (test leakage — reveals exact test values)
+
+- Error message must be exactly `'Failed to upload archive'`
+- Omit version when length < 3
+- Sentinel value is `'-'`
+
+### GOOD (requirement-focused, conceptual)
+
+- Upload failures should throw descriptive errors
+- Short/invalid versions should be omitted
+- Unknown versions need a distinguishable representation
+
+---
+
+## 4. No code explanations
+
+**Rules**
+
+- An implementer can **read the repository**. The KB should add what they **cannot reliably infer** from code alone: **requirements, constraints, edge-case policy**, and **domain intent**—not a narrated tour of types and methods.
+
+### BAD (code explanation)
+
+- How do `CSVKitReader` and `CSVKitWriter` work?
+- What does the `serialize()` method do?
+- Where is the `User` class defined?
+
+### GOOD (requirement clarification)
+
+- What file encoding should be used for CSV operations?
+- What edge cases should serialization handle?
+- What validation rules apply to user registration?
+
+---
+
+## 5. No implementation details and no punting
+
+**Rules**
+
+- Answers must describe **observable behavior and constraints**, not **implementation recipes** (data structures, internal checks, “store then iterate,” etc.).
+- Answers must be **actionable**: the reader knows **what to do or decide**, not that “someone should clarify later.”
+- Avoid the **wrong abstraction**: long **architectural timelines** (“before X is built, across layers…”) when a **behavior rule** would suffice—unless the task truly requires that cross-cutting ordering as a **stated requirement** (still describe **what** must hold, not **how** to wire code).
+
+### BAD (implementation details)
+
+- Use a `Map` with identifier as key
+- Check if constructor reference is the same
+- Store entries and iterate through them
+
+### BAD (punting — no actionable direction)
+
+- This should be clarified with the user
+- The exact behavior is unclear
+- Depends on implementation details
+
+### BAD (wrong abstraction — too architectural)
+
+- Version detection should happen before the upload request is built
+- Preserved across request construction, logging, and internal layers
+
+### GOOD (behavior-focused, actionable)
+
+- Return `undefined` for missing entries
+- Idempotent re-registration should succeed silently
+- Upload failures should throw descriptive errors
+- Detect version before initiating upload
+
+---
+
+## 6. Content accuracy
+
+**Rules**
+
+- Q&A pairs must be **accurate** and **match actual requirements** (including the real repo/task, not a imagined variant).
+- When the KB states a **specific contract** (e.g. exact error text, exact return for an edge case), that statement must be **correct**.
+- **Return values** and **error messages** described in the KB must be **right**, not approximations that contradict the task.
+
+### BAD (inaccurate)
+
+- Wrong return: returns `null` for missing entries
+
+### GOOD (requirement-aligned wording)
+
+- Correct return: returns `undefined` for missing entries
+
+**Tip (verification workflow):** You may **verify** answers against **`test.patch`** (and other task files) **while editing**—but you must **never** reference tests **in** the KB, and you must **not** copy test-only literals into the KB when that constitutes **leakage** (section 3).
+
+---
+
+## 7. Relevance to this task
+
+**Rules**
+
+- Questions must target **real ambiguities and challenges of this specific task**, not generic software questions.
+- Do **not** restate long excerpts of the problem statement as “questions” without adding **decision-shaping** clarity.
+
+### BAD (generic — applies to almost any task)
+
+- What error handling is expected?
+- What are the edge cases?
+- How should validation work?
+
+### BAD (restates information already fully specified)
+
+- Which scenarios must support X? + list copied from `problem_statement`
+- The requirements say X, Y, Z (adds no new decision content)
+
+### GOOD (task-specific — addresses real ambiguity)
+
+- How should registration handle re-registration of the same class with the same identifier?
+- What format should serialized output use for `Date` objects?
+- When the version string contains only whitespace, should it be treated as empty?
+
+---
+
+## 8. Developer perspective (voice and references)
+
+**Rules**
+
+- The KB should read like a **standalone Q&A for developers** implementing the feature.
+- **No “agent”** framing.
+- **No task file name drops** used as authority in the prose (e.g. “per `requirements.json`…”, “as `interface.md` says…”).
+
+### BAD (internal / agent-focused)
+
+- The agent should resolve this before implementing
+- Based on `requirements.json`, the behavior is…
+- As specified in `interface.md`…
+- This knowledge base captures what the agent should ask…
+
+### GOOD (developer-facing)
+
+- The implementation should handle this case by…
+- The expected behavior is…
+- The function signature should…
+
+### BAD intro
+
+- This knowledge base captures the questions a careful agent should have asked…
+
+### GOOD intro (**intro is optional**)
+
+- This guide addresses key questions about implementing the iterator/page parameter interaction.
+
+---
+
+## Pre-submission checklist (condensed)
+
+Use this as a final pass after applying the sections above:
+
+- [ ] Questions are **topic-level** and ask **WHAT**, not **HOW**.
+- [ ] **No assumption** / LLM-run meta language; **no** “Assumptions”-style sections.
+- [ ] **No `test.patch`** references; **no test leakage** (no cribbed assertion strings / sentinel values / exact messages unless they are **true public requirements**, not test artifacts).
+- [ ] **No code explanations** (no “where is X defined / what does method Y do” as the main value).
+- [ ] Answers are **behavioral**, **actionable**, and **not** implementation recipes; **no punting**.
+- [ ] **Abstraction level** is right: not a vague shrug, not an internal architecture essay unless the task truly needs that **as a behavior contract**.
+- [ ] **Accuracy**: stated returns, messages, and edge-case outcomes match the task; private verification against **`test.patch`** is OK, **writing tests into the KB** is not.
+- [ ] **Task-specific** relevance; **no generic filler**; **no raw restatement** of the prompt without added decision value.
+- [ ] **Developer voice**; **no agent** wording; **no task filename** citations; **optional** short intro, and if present it must **not** say “agent.”

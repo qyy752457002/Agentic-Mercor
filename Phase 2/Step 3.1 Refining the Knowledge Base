@@ -1,0 +1,154 @@
+# Step 3.1: Refining the Knowledge Base
+
+## Purpose
+
+In this step you produce the **knowledge base** for the task: a **Q&A document** that records the questions an implementer should have asked *before* attempting a solution, and concise answers. 
+
+Those questions are mainly about **clarifying requirements** so the problem can be solved more reliably.
+
+Apply **your own expertise** when refining. 
+
+Do not only lightly edit LLM output—use domain and engineering judgment so the KB reflects real pitfalls and decisions.
+
+---
+
+## Inputs and workflow
+
+1. Start from the **LLM-generated knowledge base** produced in the prior step (`./baseline_tooling/task/workspace/knowledge_base.md` and `./baseline_tooling/task/knowledge_base.md`).
+2. Refine for clarity, specificity, and value: merge duplicates, drop noise, strengthen answers, and add expert insight where the draft is thin.
+
+---
+
+## What the knowledge base MUST include
+
+- **Boundary conditions** discovered during debugging (or that would have been discovered).
+- **Realistic misuse** scenarios (how the API or feature might be used wrong).
+- **Failure modes** that informed the final design (what broke, what was ambiguous).
+- **Domain-specific constraints** (rules from the problem domain, not generic programming tips).
+- **System interactions**: code ↔ tests, code ↔ config, runtime ↔ build—where behavior depends on more than one artifact.
+
+For **each important edge case**, tie it to:
+
+- A **question** that would surface that case early, and  
+- A **signal** a reader should notice (symptom, log, test failure, doc contradiction, etc.).
+
+### Emphasis (what “good” looks like)
+
+Prioritize:
+
+- **Requirements clarification** — *what* behavior is expected, under which conditions.
+- **Human / domain knowledge** — facts **not** obvious from code alone.
+- **Ambiguous specs** — edge cases, error handling, empty inputs, ordering, etc.
+- **Reasoning and context** — *why* something behaves or must behave a certain way (still without implementation recipes).
+
+---
+
+## What the knowledge base must NOT include
+
+| Do not include | Why |
+|----------------|-----|
+| **Any reference to `test.patch`** | Forbidden under any circumstances. |
+| **Code dumps** or prose that is a **how-to-implement** walkthrough | No “HOW”; no pasted or transcribed solution code. |
+| **LLM meta-language** | No “assumptions,” chain-of-thought, or “as an AI…” framing. |
+| **Punting** | Do not say “this should be clarified” without giving **actionable** direction in the answer. |
+| **Code explanations** | The reader can open the repository; do not narrate the code line-by-line. |
+| **“Agent” framing** | Write as **developer Q&A** (or neutral implementer), not “the agent should…”. |
+| **Task artifact filenames in the KB** | Do not reference things like `requirements.json`, `interface.md`, etc., as if they were part of the deliverable text. |
+| **Extra essay sections** | No sections titled or serving as “Why this matters,” “Context,” “Note,” “Background,” or similar. |
+| **Implementation details** | Avoid data structures, algorithms, and low-level implementation steps; stay at **expected behavior** and **constraints**. |
+
+---
+
+## Format and structure
+
+### File and high-level shape
+
+- Target artifact: **`./baseline_tooling/task/workspace/knowledge_base.md` and `./baseline_tooling/task/knowledge_base.md`** .
+- Use **simple Q&A only**, optionally grouped under **topic headings** if that helps scanability—without adding banned “Context/Note” essays.
+
+Compatible with the generation template:
+
+```markdown
+# [Task Topic] - Q&A Guide
+
+This guide addresses key questions about implementing [some feature].
+
+---
+
+## [Sub category]
+
+### Q1: [Question]
+
+**Answer:** [Answer]
+```
+
+If you use subheadings, they are for **topic grouping only**, not for long narrative blocks.
+
+### Question count
+
+- **Minimum:** Aim for **at least 5** questions unless the task is **extremely simple** or **heavily overspecified** in the statements (most tasks are not).
+- **Typical:** Many strong tasks land around **5–6** high-quality questions.
+- **Maximum (soft cap):** Prefer **fewer than 10–15** questions. If you genuinely need **more than 15**, you may exceed only when each extra question is **clearly high-value** and you could justify it to a reviewer; avoid padding.
+- **Intent:** Reviewers should be able to **remove** questions if needed without the KB feeling empty—not to **spam** low-value questions.
+
+### Question quality
+
+Questions must be:
+
+- **Topic-level (broad)** — not tiny trivia unless that trivia gates correctness.
+- **WHAT, not HOW** — expected behavior and constraints, not implementation steps.
+- **Specific to this task** — not generic interview questions copy-pasted from other tasks.
+
+### Answer quality
+
+Answers must be:
+
+- **Actionable** — every answer gives a concrete behavioral or constraint resolution (no empty “TBD” or “should be clarified” without next steps).
+- **Behavior-focused** — no implementation details (including data structures and algorithms).
+- **At the right abstraction level** — neither vague platitudes nor step-by-step coding instructions.
+
+### Numbering
+
+- Use **continuous global numbering** across the whole document: **Q1, Q2, Q3, …**
+- **Do not** restart at Q1 in each section or subsection.
+
+### Intro line
+
+- Prefer **no intro**, or a **short developer-focused** one-line description of scope.
+- If you include an intro, **do not** use the word **“agent”** in it.
+
+---
+
+## Pre-submission checklist
+
+Before you consider the KB done, confirm:
+
+- [ ] Obtained **LLM-generated KB** from Docker (or equivalent) and **made a backup** before heavy edits.
+- [ ] **≥25% of the content is expert-authored** (substantive additions, fixes, or replacements—not only trivial wording tweaks to LLM text).
+- [ ] **Consolidated, topic-level** set of questions; **about 10–15 max** unless you have a strong, honest reason for more (see count rules above).
+- [ ] **No test references** (no `test.patch`, no test-assertion walkthroughs).
+- [ ] **No “assumptions” language** (e.g. “this should be assumed…”).
+- [ ] **No code explanations** (reader can read the code).
+- [ ] **No implementation details** (no data structures, algorithms, or step-by-step implementation).
+- [ ] **No punting** — every answer is actionable.
+- [ ] **No “agent” references** anywhere in the document body (and not in the intro if you include one).
+- [ ] **No task file references** in the KB text (e.g. `requirements.json`, `interface.md`).
+- [ ] **Simple Q&A format only** — no “Why this matters” / “Context” / “Note” / “Background” style sections.
+- [ ] **Developer-focused intro** (no “agent” in intro) **or no intro**.
+- [ ] Questions are **task-specific**, not generic.
+
+---
+
+## Example Q&A snippet (correct style)
+
+```markdown
+### Q1: What behavior is expected when X?
+
+**Answer:** The system should do Y under condition Z, because [brief behavioral or product reason—no code or algorithm].
+```
+
+---
+
+## Summary one-liner for reviewers
+
+The knowledge base is a **developer-facing Q&A** that captures **requirements, edge cases, and failure signals**—with **no tests, no task filenames, no agent framing, no implementation recipes**, and **globally numbered** **WHAT**-level questions with **actionable** answers.

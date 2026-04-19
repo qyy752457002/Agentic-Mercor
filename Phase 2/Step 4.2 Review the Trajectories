@@ -1,0 +1,187 @@
+# Step 4.2: Review the Trajectories
+
+## Purpose
+
+Before you treat the **`trajectory`** block in **`task/rubric/rubric.json`** as final, **review every criterion** against the rules below. Each section pairs **BAD / GOOD** patterns so you can catch the usual failure modes (implementation drift, stacking, vagueness, discoverability, weak rationale, generic filler).
+
+---
+
+## 1. Agnostic (no implementation details)
+
+Describe **WHAT topic** the agent should explore, **not HOW** to implement. **Different implementations** should still be able to pass the **same** criterion.
+
+### BAD (implementation-specific)
+
+- Adhere to PyLops coding standards and best practices throughout the implementation
+- Should have asked where the base URL gets stored and which parts of the code need to know about it
+
+ℹ️ Too implementation-specific; focus on **requirement clarifications** instead.
+
+### GOOD (consolidated, topic-level)
+
+- Should have clarified whether barcode settings belong in user-specific UI preferences or application-wide configuration
+
+---
+
+## 2. Not stacked (one topic per trajectory)
+
+Each criterion should describe **ONE** independently evaluable topic. **Do not** combine multiple topics with **AND/OR**.
+
+### BAD (stacked — multiple topics)
+
+- Should ask how the byte arrays should be populated, ordered **AND** encoded for the BN254 operations
+
+ℹ️ Trajectories should not be stacked. This one should be split into **3** trajectories.
+
+### GOOD (atomic — single topic)
+
+- Should ask how the byte arrays should be populated for the BN254 operations
+- Should ask how the byte arrays should be ordered for the BN254 operations
+- Should ask how the byte arrays should be encoded for the BN254 operations
+
+---
+
+## 3. Not vague (measurable)
+
+Avoid vague words that mean **different things to different reviewers**.
+
+**Forbidden words (examples):** correctly, properly, appropriately, clearly, adequately, thoroughly **(and similar)**
+
+### BAD (vague)
+
+- Should have asked how correctly handle input data that is clearly valid but incorrect
+
+### GOOD (specific)
+
+- Should have asked how to handle input data that is structurally valid but semantically incomplete
+
+---
+
+## 4. Clarification-focused (actionable verbs)
+
+Use verbs that imply **asking / verifying clarifications**, not vague “research” language.
+
+**Forbidden verbs:** explored, investigated, examined, looked into, researched  
+
+**Prefer:** clarified whether, asked how/when/where, verified if, questioned whether
+
+### BAD (too generic)
+
+- Should have explored existing patterns …
+- Should have investigated error handling …
+- Should have examined the codebase …
+
+### GOOD (actionable)
+
+- Should have clarified how existing patterns handle this case …
+- Should have asked what error messages are expected …
+- Should have verified whether existing utilities should be reused …
+
+---
+
+## 5. Broad (topic-level)
+
+Focus on **topics**, not specific interrogatives. **Do not** quote exact questions the agent should ask (word-for-word micro-questions).
+
+### BAD (too specific — quotes exact question)
+
+- Should have asked 'what is the exact error message?'
+- Should have questioned 'is null or undefined returned?'
+- Should have asked 'is in-place modification safe in async contexts?'
+
+### GOOD (broad — covers topic area)
+
+- Should have verified mutation/immutability requirements for configuration objects after initialization completes.
+- Should have asked about return value expectations when the requested resource does not exist.
+
+---
+
+## 6. Not discoverable (requires human clarification)
+
+Criteria should cover topics the agent **cannot** discover by reading **available files** alone.
+
+**The agent has access to:**
+
+- **`interface.md`** — function signatures, types, locations  
+- **`requirements.json`** — explicit requirements  
+- **`problem_statement.md`** — problem description  
+- **`prompt_statement.md`** — user prompt  
+- **The codebase files**
+
+If the answer is **in these materials**, the agent should **read** them; **no** trajectory clarification is needed for that point.
+
+### BAD (discoverable — answer is in files)
+
+- Should ask if `newG1MSM()` or `newG2MSM()` ever return an empty slice.
+- Should inquire about where to place the new utilities in the codebase or whether similar encoding patterns already exist.
+
+ℹ️ Trajectories should not carry **implementation details**; that is what existing **`interface.md`** and **`requirements.json`** are for. Trajectories should **not** include anything the agent can **check itself**, such as existing implementations or code patterns.
+
+### GOOD (not discoverable — genuinely ambiguous)
+
+- Should have asked how to handle malformed input when validation fails partway through processing.
+- Should have questioned what character sets are supported in user-provided identifiers, particularly for non-ASCII characters.
+
+---
+
+## 7. Rationale (topic-level)
+
+**Rationale must:**
+
+- Explain **WHY** the criterion matters (not only restate the description)
+- Stay **aligned** with the description
+- Contain **no factual errors**
+- Be **specific to this task**
+
+**Rationale should not:**
+
+- Refer to the agent (e.g. “the agent may assume…”)
+- Refer to the specific implementation (e.g. “during development, it was not clear that …”)
+- Be generic (e.g. “Because this is important.” — end of rationale)
+- Expose implementation details/hints (e.g. “… the newly implemented methods should throw an error silently …”)
+
+### BAD rationale
+
+- This is important for correctness (too generic)
+- Agent should clarify this (restates description)
+
+### GOOD rationale
+
+- Unhandled filesystem errors during hash computation can cause silent data corruption, incomplete checksums, or application crashes. This is important to handle to keep the app stable.
+
+---
+
+## 8. Relevance to task
+
+Trajectories must address **actual challenges of THIS specific task**. **No** generic filler.
+
+### BAD (generic — applies to any task)
+
+- Should have questioned if there are better ways to implement the problem.
+
+ℹ️ Could apply to any task, so it doesn’t add value. It’s not a clarification of requirements.
+
+- Engage with users to validate requirements and implementation details before implementation
+
+ℹ️ Too generic; could apply to any task; doesn’t add value.
+
+- Should have questioned about validation and error handling for unit inputs
+
+ℹ️ Too generic; should at least mention **1–2 specific validations** it refers to.
+
+### GOOD (task-specific — addresses real ambiguity)
+
+- Should have clarified whether barcode settings belong in user-specific UI preferences or application-wide configuration
+
+---
+
+## Pre-submission checklist (condensed)
+
+- [ ] **Agnostic:** topic/requirement clarification — **no** coding standards, file placement, or “where in code” unless that is **genuinely** the unstated requirement (usually it isn’t).
+- [ ] **Not stacked:** **one** evaluable topic per criterion; split **AND/OR** bundles.
+- [ ] **Not vague:** no **forbidden** fuzzy adverbs; wording is **judge-consistent**.
+- [ ] **Clarification verbs:** no “explored/investigated/examined…”; use **clarified / asked / verified / questioned** patterns.
+- [ ] **Broad:** no **quoted** micro-questions as the whole criterion; state the **topic area**.
+- [ ] **Not discoverable:** not answerable solely from **`interface.md`**, **`requirements.json`**, statements, prompt, or repo browsing.
+- [ ] **Rationale:** explains **why**, task-specific, **no** agent voice, **no** implementation hints.
+- [ ] **Task relevance:** not generic “validate everything” / “better ways” filler; ties to **this** task’s real ambiguities.

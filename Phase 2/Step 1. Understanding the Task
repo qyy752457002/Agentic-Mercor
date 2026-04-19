@@ -1,0 +1,117 @@
+ASK OVERVIEW ANALYSIS
+
+Analyze all task files and prepare a detailed summary. Your goal is to EXPLAIN what's in the files, NOT to evaluate correctness. Focus on understanding and description, not validation.
+════════════════════════════════════════
+PROBLEM STATEMENT
+
+
+Read task/problem_statement.md and explain:
+What problem needs to be solved?
+What is the context (library, framework, language)?
+What is the expected behavior after the fix?
+Quote the 3-5 most important sentences from problem_statement.md.
+════════════════════════════════════════
+PROMPT STATEMENT (User Perspective)
+
+
+Read task/prompt_statement.md and explain:
+How does the user/developer describe their problem?
+What are their expectations?
+How does this differ from the technical problem_statement?
+════════════════════════════════════════
+INTERFACE (Required Implementation)
+
+
+Read task/interface.md and list ALL elements that must be implemented:
+For each interface element, provide:
+Name (function/class/method name)
+Type (function, class, method, property)
+File location (where it should be implemented)
+Signature (parameters and return type)
+Brief description of purpose
+Format as a numbered list.
+════════════════════════════════════════
+REQUIREMENTS (Detailed Specifications)
+
+
+Read task/requirements.json and categorize the requirements:
+Functional requirements:
+List the core functionality that must work
+What are the main features?
+Edge cases:
+What unusual inputs/situations must be handled?
+What boundary conditions are specified?
+Error handling:
+What errors can occur?
+What error messages are expected?
+How should errors be handled?
+Show 3-5 example requirements with their exact text.
+════════════════════════════════════════
+TEST PATCH (Verification Tests)
+
+
+Read task/test.patch and analyze:
+Test files modified/added:
+List all test files in the patch
+Test scenarios covered:
+What functionality is being tested?
+What edge cases are tested?
+What assertions are being made?
+Show 3-5 key assertions from the tests (the actual expect/assert statements).
+════════════════════════════════════════
+RUBRIC (Grading Criteria)
+
+
+Read task/rubric/rubric.json and provide:
+Criteria count:
+correctness: [count] criteria
+functional: [count] criteria
+robustness: [count] criteria
+style: [count] criteria
+For FUNCTIONAL category, list all criteria:
+ID, description, weight (major/minor)
+For ROBUSTNESS category, list all criteria:
+ID, description, weight (major/minor)
+Identify:
+Which criteria are MAJOR (critical)?
+Are there any dependencies between criteria (dependent_on)?
+════════════════════════════════════════
+GOLDEN PATCH (Reference Solution)
+
+
+Read golden.patch and analyze WITHOUT revealing implementation details:
+Files modified:
+List all files changed (just filenames)
+Categorize: production code vs test code
+Scope assessment:
+Approximately how many lines of code changed?
+Is this a small fix, medium feature, or large refactoring?
+High-level approach (without implementation details):
+What components/areas of codebase were touched?
+Was this additive (new code) or modificative (changing existing)?
+DO NOT describe HOW the problem was solved - only WHAT was changed.
+════════════════════════════════════════
+TASK SUMMARY
+
+
+Provide a comprehensive summary:
+In 2-3 sentences:
+What is the core problem?
+What must be implemented?
+Key implementation areas:
+List 3-5 main things the agent must do
+Critical requirements (MAJOR criteria):
+List the most important requirements from the rubric
+Potential challenges:
+What might be tricky or non-obvious?
+What edge cases are important?
+════════════════════════════════════════
+OUTPUT FORMAT:
+
+
+Use clear headings for each section
+Use bullet points for lists
+Quote relevant code/text from files
+Focus on EXPLAINING, not VALIDATING
+DO NOT evaluate whether files are correct or aligned
+DO NOT reveal HOW to implement (only WHAT needs to be done)

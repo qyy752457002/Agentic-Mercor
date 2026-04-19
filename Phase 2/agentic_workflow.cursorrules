@@ -1,0 +1,41 @@
+# Phase 2: Workflow SOP (Standard Operating Procedure)
+
+## General Instruction
+You must follow the sequential steps of Phase 2 as defined below. Do not skip steps. Read and confirm understanding of each referenced document before execution.
+
+---
+
+## Step 1: Task Understanding
+1. **Action**: Read and understand the task materials in the current project directory.
+2. **Analysis**: Analyze `problem_statement.md`, `prompt_statement.md`, `interface.md`, `requirements.json`, and `test.patch`.
+3. **Goal**: Identify core requirements and any technical ambiguities.
+
+---
+
+## Step 2: Knowledge Base Generation & File Management
+1. **Action**: Read and understand the "Step 2. Generating the Knowledge Base" documentation.
+2. **Execution**: Generate a draft `knowledge_base.md` in `./baseline_tooling/task/workspace/` based on your exploration of the codebase.
+3. **File Operations**: Immediately after generation, execute exactly:
+   - `cp ./baseline_tooling/task/workspace/knowledge_base.md ./baseline_tooling/task/knowledge_base.md`
+   - `cp ./baseline_tooling/task/knowledge_base.md ./baseline_tooling/task/knowledge_base_old.md`
+
+---
+
+## Step 3: Sequential KB Refinement
+Proceed through these sub-steps one by one:
+1. **Step 3.1 (Refining)**: Read "Step 3.1 Refining the Knowledge Base". Apply continuous numbering (Q1, Q2...), remove implementation details, and remove all "agentic" language or "assumptions".
+2. **Step 3.2 (Examples)**: Read "Step 3.2 Examples of Good Knowledge Base" to calibrate quality.
+3. **Step 3.3 (Review)**: Read "Step 3.3 Review the Knowledge Base". Ensure no "test leakage" (referencing `test.patch` content).
+4. **Final Action**: Synchronize the refined English KB to both `./baseline_tooling/task/workspace/knowledge_base.md` and `./baseline_tooling/task/knowledge_base.md`.
+
+---
+
+## Step 4: Rubric Trajectory Integration
+Proceed through these sub-steps one by one:
+1. **Step 4.1 (Creation)**: Read "Step 4.1 Create the Trajectories". Prepare to add a `"trajectory"` array to `./baseline_tooling/task/rubric/rubric.json`.
+2. **Step 4.2 (Review)**: Read "Step 4.2 Review the Trajectories". Ensure trajectories are "Agnostic" and "Not Discoverable" (i.e., not solvable just by reading the provided requirements).
+3. **Step 4.3 (Examples)**: Read "Step 4.3 Examples of good Trajectories".
+4. **Execution**: Based on the refined `./baseline_tooling/task/knowledge_base.md`, modify `./baseline_tooling/task/rubric/rubric.json`.
+   - **Constraint**: Add exactly 2-3 trajectories.
+   - **Syntax**: Every description MUST start with **"Should have..."**.
+   - **Rationale**: Describe the project risk of missing the clarification.

@@ -1,0 +1,42 @@
+gh repo clone Mercor-Intelligence/baseline_tooling
+
+cd baseline_tooling
+
+git checkout -b rocket-baselining origin/rocket-baselining
+
+python3 -m venv .venv
+
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+python3 start.py
+
+=============================================================
+
+docker cp task/problem_statement.md baseline-container:/workspace/problem_statement.md
+
+docker cp task/prompt_statement.md baseline-container:/workspace/prompt_statement.md
+
+docker cp task/interface.md baseline-container:/workspace/interface.md
+
+docker cp task/requirements.json baseline-container:/workspace/requirements.json
+
+================================================================
+
+docker exec -it baseline-container sh -c opencode 
+
+然后 使用 OpenCode 提示词
+
+================================================================
+
+python run_tests.py
+
+==================================================================
+
+cp ./task/workspace/knowledge_base.md ./task/knowledge_base.md
+
+cp ./task/knowledge_base.md ./task/knowledge_base_old.md
+
+====================================================================
+

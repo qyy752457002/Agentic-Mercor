@@ -1,0 +1,45 @@
+---
+description: 
+alwaysApply: true
+---
+
+# Phase 2: Dynamic Agentic Workflow SOP
+
+## Core Context Setup
+Before starting any step, you MUST identify the `<TASK_DIR>` (e.g., `huggingface-transformers-8482-agentic`). 
+- If the user explicitly mentions a directory in their prompt, use that.
+- If not, ask the user: "Which task directory are we working on?" before proceeding.
+- All guide files (`Step X...`) are located in the workspace root (`./`).
+- All task materials and output operations MUST be executed inside `./<TASK_DIR>/`.
+
+---
+
+## Step 1: Task Understanding
+1. **Mandatory Reading**: Carefully Read the file `./Step 1. Understanding the Task`.
+2. **Action**: Analyze the task materials located in `./<TASK_DIR>/baseline_tooling/`.
+3. **Goal**: Identify core requirements and any technical ambiguities before proceeding.
+
+---
+
+## Step 2: Knowledge Base Generation & File Management
+1. **Mandatory Reading**: Carefully Read the file `./Step 2. Generating the Knowledge Base`.
+2. **Execution**: Generate a draft `knowledge_base.md` in `./<TASK_DIR>/baseline_tooling/task/workspace/` based on your codebase exploration.
+3. **Mandatory File Operations**: Immediately after generation, execute exactly:
+   - `cp ./<TASK_DIR>/baseline_tooling/task/workspace/knowledge_base.md ./<TASK_DIR>/baseline_tooling/task/knowledge_base.md`
+   - `cp ./<TASK_DIR>/baseline_tooling/task/knowledge_base.md ./<TASK_DIR>/baseline_tooling/task/knowledge_base_old.md`
+
+---
+
+## Step 3: Sequential KB Refinement
+1. **Step 3.1 (Refining)**: Carefully Read `./Step 3.1 Refining the Knowledge Base`. 
+2. **Step 3.2 (Examples)**: Carefully Read `./Step 3.2 Examples of Good Knowledge Base` to calibrate quality.
+3. **Step 3.3 (Review)**: Carefully Read `./Step 3.3 Review the Knowledge Base`. 
+4. **Final Action**: Following all requirements in **Step 3.1 (Refining)**, **Step 3.2 (Examples)**, **Step 3.3 (Review)** to refine English KB, and synchronize the refined English KB to both `./<TASK_DIR>/baseline_tooling/task/workspace/knowledge_base.md` and `./<TASK_DIR>/baseline_tooling/task/knowledge_base.md`.
+
+---
+
+## Step 4: Rubric Trajectory Integration
+1. **Step 4.1 (Creation)**: Carefully Read `./Step 4.1 Create the Trajectories`
+2. **Step 4.2 (Review)**: Carefully Read `./Step 4.2 Review the Trajectories`
+3. **Step 4.3 (Examples)**: Carefully Read `./Step 4.3 Examples of good Trajectories`.
+4. **Execution**: Following all requirements in **Step 4.1 (Creation)**, **Step 4.2 (Review)**, **Step 4.3 (Examples)**, and based on the refined KB in `./<TASK_DIR>/baseline_tooling/task/knowledge_base.md`, modify `./<TASK_DIR>/baseline_tooling/task/rubric/rubric.json`.

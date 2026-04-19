@@ -1,0 +1,116 @@
+# Step 3.2: Examples of Good Knowledge Base
+
+## Purpose
+
+Below are **two full reference knowledge bases** (“good” examples). When writing or refining `knowledge_base.md`, compare your draft to these for **depth, tone, and question granularity**—not to copy unrelated domain content.
+
+## How to use this page
+
+- Read **Example 1** for **grouped topics** (subheadings) and **failure / atomicity** style clarification.
+- Read **Example 2** for a **longer, flatter** Q&A list where many distinct **interaction and edge rules** each earn their own topic-level question.
+
+---
+
+Examples of good Knowledge Base 1
+
+# UUID Error Handling in Klaytn KeyV4 Encryption System - Q&A Guide
+
+This guide clarifies ambiguities and gaps not addressed in the source documents.
+
+---
+
+## Failure and Propagation
+
+### Q1: What failure mechanism applies when UUID generation fails in functions whose signatures do not include error returns?
+
+**Answer:** Functions that cannot propagate errors through return values must halt execution immediately to prevent continuation with invalid UUIDs. The requirements mandate error propagation to callers, but some existing key creation functions have fixed signatures without error returns. These functions must terminate the operation definitively rather than returning a key structure with a compromised identifier.
+
+### Q2: Must failures from UUID generation, parsing, and conversion from stored data be treated the same?
+
+**Answer:** Yes. Whether the failure occurs when generating a new identifier, when parsing a UUID from a string, or when converting bytes to a UUID, the behavior must be identical: the operation fails, the error propagates to the caller, and no key structure is produced or persisted. There are no special cases. This applies to every path that creates or loads key instances—encryption, decryption, and any format or key type the system supports.
+
+---
+
+## Validation and Atomicity
+
+### Q3: What atomicity guarantees apply when UUID failure occurs after partial cryptographic work?
+
+**Answer:** No partial key structures or intermediate state should persist when UUID operations fail. The operation must fail atomically—either complete success with a valid UUID, or complete failure with no artifacts. This prevents scenarios where decrypted key material exists in memory paired with an invalid identifier.
+
+### Q4: What must "successful UUID generation" mean before the keystore creates a KeyV4 instance?
+
+**Answer:** The problem statement requires the keystore to "validate successful UUID generation" before creating any KeyV4 instance but does not define success. Success means the generation completed without error—the error return must be explicitly checked and must indicate no error. Relying only on a non-zero or non-empty UUID value is not sufficient; the error must be verified. A KeyV4 must not be created unless both a valid identifier is produced and the generation operation reports no error.
+
+=================================================================================================================
+
+Examples of good Knowledge Base 2
+
+# Knowledge Base – Tox Numeric Range Expansion
+
+This guide addresses key questions about implementing numeric range expansion for tox environment specifications.
+
+---
+
+### Q1: What is the syntax for numeric range expansion?
+
+**Answer:** Numeric range expansion uses the syntax `{start-end}` where both start and end are integers. For example, `py3{10-13}` should expand to `py310, py311, py312, py313`. The range is inclusive on both ends.
+
+---
+
+### Q2: How should numeric ranges integrate with existing comma-separated brace expansion?
+
+**Answer:** Numeric ranges should work alongside comma-separated values within the same braces. For example, `py3{10-12,14}` would expand the range 10-12 and include 14 as a separate value, producing `py310, py311, py312, py314`.
+
+---
+
+### Q3: How should descending ranges be handled?
+
+**Answer:** Descending ranges where start is greater than end should expand in reverse order. For example, `py3{13-11}` should expand to `py313, py312, py311`.
+
+---
+
+### Q4: What patterns should NOT be expanded as numeric ranges?
+
+**Answer:** The following patterns should remain as literal text rather than being expanded:
+- Left-open ranges like `{-11}`
+- Right-open ranges like `{11-}`
+- Mixed type ranges like `{a-11}` or `{13-a}`
+- Purely alphabetic ranges like `{a-b}`
+
+For these invalid patterns, the braces are removed but the content becomes a single literal value. For example, `foo{a-b}` becomes `fooa-b` as a single environment name.
+
+---
+
+### Q5: How do numeric ranges interact with Cartesian product expansion?
+
+**Answer:** When multiple brace expressions appear in the same environment name, each should expand independently and all combinations should be generated. For example, an expression with two brace groups containing 2 and 3 values respectively would produce 6 total combinations. The expansion follows left-to-right ordering.
+
+---
+
+### Q6: How should whitespace be handled inside brace expressions?
+
+**Answer:** Whitespace around comma-separated elements inside braces should be ignored. For example, `py3{10-11, 13}` should be treated identically to `py3{10-11,13}`.
+
+---
+
+### Q7: What is the expansion order when mixing ranges and explicit values?
+
+**Answer:** When a brace contains both ranges and explicit values separated by commas, they should be expanded in the order they appear, maintaining left-to-right ordering in the final result.
+
+---
+
+### Q8: How should numeric range expansion work with dot notation?
+
+**Answer:** Dot notation in version numbers should work identically to other prefixes. The range expands to individual numbers which are concatenated with the surrounding text. For example, `3.{10-12}` produces `3.10`, `3.11`, `3.12`.
+
+---
+
+### Q9: How are multiple independent environment entries handled?
+
+**Answer:** Comma-separated top-level environment entries are expanded independently. Each entry is processed separately and the results are combined into the final environment list.
+
+---
+
+### Q10: How should generative section names be handled?
+
+**Answer:** Generative section names should use the same expansion logic as the environment list. A section name with brace expressions should expand to all matching environment names following the same range and Cartesian product rules.

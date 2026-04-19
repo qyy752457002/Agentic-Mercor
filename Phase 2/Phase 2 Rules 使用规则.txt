@@ -1,0 +1,3 @@
+我们在 xxx 目录里 执行 Phase-2-Rules
+
+ex. 我们在 huggingface-transformers-8482-agentic 目录里 执行 Phase-2-Rules
